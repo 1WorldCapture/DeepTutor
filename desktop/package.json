@@ -1,0 +1,29 @@
+{
+  "name": "deeptutor-desktop",
+  "version": "1.5.0",
+  "description": "DeepTutor desktop app — an Electron shell that bundles a relocatable Python runtime and the Next.js web UI.",
+  "private": true,
+  "author": "DeepTutor",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "scripts": {
+    "build:python": "tsx scripts/build-python.ts",
+    "build:node": "tsx scripts/build-node.ts",
+    "build:web": "tsx scripts/build-web.ts",
+    "build:sidecars": "tsx scripts/build.ts",
+    "build:ts": "tsc -p tsconfig.json",
+    "build:app": "npm run build:ts && electron-builder",
+    "build": "npm run build:sidecars && npm run build:app",
+    "dev": "npm run build:ts && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/unzipper": "^0.10.10",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "unzipper": "^0.12.5"
+  }
+}

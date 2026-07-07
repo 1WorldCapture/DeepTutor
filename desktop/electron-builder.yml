@@ -1,0 +1,57 @@
+appId: com.deeptutor.desktop
+productName: DeepTutor
+copyright: Copyright (c) DeepTutor
+
+directories:
+  output: dist
+  buildResources: icons
+
+# Sidecar runtimes live OUTSIDE app.asar so they are directly spawnable.
+asar: true
+
+extraResources:
+  - from: build/python
+    to: python
+    filter: ["**/*"]
+  - from: build/node
+    to: node
+    filter: ["**/*"]
+  - from: build/web
+    to: web
+    filter: ["**/*"]
+  - from: resources/bootstrap.py
+    to: bootstrap.py
+
+# Main process + preload are compiled into dist/ and packaged into the asar.
+files:
+  - dist/**/*
+  - package.json
+
+mac:
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch: [arm64]
+    - target: zip
+      arch: [arm64]
+  icon: icons/icon.icns
+  # Unsigned builds: users open via right-click -> Open. Set env vars to enable signing.
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # icon: icons/icon.ico   # TODO: add branded icon before release
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  category: Education
